@@ -1,5 +1,5 @@
 // Sludge Box offline cache. Bump VERSION when you upload a new index.html.
-const VERSION = 'sludgebox-1';
+const VERSION = 'sludgebox-3';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'lame.min.js', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

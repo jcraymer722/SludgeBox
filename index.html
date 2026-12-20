@@ -142,29 +142,45 @@ body.pads #gridTools,body.pads #gridw{display:none}
 
 <style>
 #padsv{display:none}
-body.pads #padsv{display:block}
-.rec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px}
-.rec .t{flex:1 1 150px}.rec .t b{font:600 17px Oswald,sans-serif}
-#recB{width:56px;height:56px;border-radius:50%;background:#2a0f14;border:2px solid var(--acc);display:grid;place-items:center;padding:0;flex:none}
-#recB i{width:22px;height:22px;border-radius:50%;background:var(--acc)}
+body.pads{position:fixed;inset:0;overflow:hidden;display:flex;flex-direction:column;overscroll-behavior:none}
+body.pads header,body.pads #help,body.pads #tabs,body.pads #panelSec,body.pads #gridTools,body.pads #gridw{display:none}
+body.pads #bar{flex:none;position:relative}
+body.pads>section.wrap{width:100%}
+body.pads #padsv{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;padding-bottom:env(safe-area-inset-bottom)}
+.pvtop{display:flex;gap:10px;align-items:center;margin:10px 0 6px}
+.pvmid{flex:1;min-width:0}.pvlab{font-size:13px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pvlab b{color:var(--acc)}
+#recB{width:52px;height:52px;border-radius:50%;background:#2a0f14;border:2px solid var(--acc);display:grid;place-items:center;padding:0;flex:none}
+#recB i{width:20px;height:20px;border-radius:50%;background:var(--acc)}
 #recB.on{background:var(--acc);animation:recp 1s infinite}#recB.on i{background:#fff;border-radius:4px}
 @keyframes recp{50%{box-shadow:0 0 0 9px #ff3b4733}}
-#lstrip{display:grid;gap:2px;height:52px;margin:10px 0}
+#lstrip{display:grid;gap:2px;height:34px;margin-top:4px}
 #lstrip div{background:var(--sf);border-radius:3px;display:flex;flex-direction:column-reverse;gap:1px;padding:2px;overflow:hidden}
 #lstrip div.b{background:var(--sf2)}#lstrip div.ph{outline:2px solid var(--ink);outline-offset:-1px}
 #lstrip i{height:3px;border-radius:2px;flex:none}
-.padbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
-#pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:600px;margin:0 auto}
-.pad{aspect-ratio:1;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 34%,#1c1822),#141118);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:8px;text-align:left;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:relative;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--c) 60%,transparent);transition:transform .05s}
+#padArea{flex:1;min-height:0;display:grid;place-items:center;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#pads{display:grid;touch-action:none}
+.pad{width:100%;height:100%;min-height:0;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 34%,#1c1822),#141118);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:8px;text-align:left;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:relative;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--c) 60%,transparent);transition:transform .06s}
 .pad b{font:700 15px/1.1 Oswald,sans-serif;overflow-wrap:anywhere}
 .pad span{font-size:12px;color:var(--mu);line-height:1.2}
 .pad kbd{position:absolute;top:6px;right:8px;font:12px Inter,sans-serif;color:#ffffff55;display:none}
+.pad em{position:absolute;top:4px;left:9px;font:700 16px Oswald,sans-serif;color:var(--c);font-style:normal}
 @media (hover:hover){.pad kbd{display:block}}
-.pad.down{transform:scale(.93);background:var(--c);color:#111}.pad.down span{color:#222}
+.pad.down{transform:scale(.94);background:var(--c);color:#111}.pad.down span{color:#222}
 .pad.fl{animation:padfl .3s ease-out}
 @keyframes padfl{0%{box-shadow:0 0 26px 4px var(--c),inset 0 0 0 2px var(--c)}100%{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--c) 60%,transparent)}}
-.pad.esel{outline:3px solid var(--acc2);outline-offset:2px}
-@media(min-width:700px){.pad b{font-size:18px}#pads{max-width:780px;gap:14px}}
+.pad.hold::before{content:"";position:absolute;left:0;bottom:0;height:4px;border-radius:0 0 0 16px;background:var(--acc2);animation:holdbar 3s linear forwards}
+@keyframes holdbar{from{width:0}66.6%{width:66.6%}to{width:100%}}
+.pad.lift{transform:scale(1.06);box-shadow:0 10px 30px #000c,0 0 0 3px var(--acc2);z-index:5}
+.pad.drag{z-index:10;transition:none;opacity:.92}
+.pad.over{outline:3px dashed var(--acc2);outline-offset:3px}
+@media(min-width:700px){.pad b{font-size:19px}.pad span{font-size:13px}.pad{padding:12px}}
+#sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+.shbg{position:absolute;inset:0;background:#000a}
+.shc{position:relative;width:min(680px,100%);max-height:86dvh;overflow:auto;background:var(--sf);border:1px solid var(--ln);border-radius:18px 18px 0 0;padding:0 16px calc(16px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.shh{position:sticky;top:0;background:var(--sf);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;z-index:1}
+.shh b{font:600 19px Oswald,sans-serif}
+@media(min-width:700px){#sheet{align-items:center}.shc{border-radius:18px}}
 </style>
 <section class="wrap" id="padsv"></section>
 
@@ -214,11 +230,12 @@ body.pads #padsv{display:block}
 .desc{margin:0 0 10px;color:#d8d0c6;font-size:15px}
 #msg{min-height:22px;margin-top:8px;font-size:14px;color:var(--acc2)}
 </style>
-<section class="wrap">
+<section class="wrap" id="panelSec">
   <div id="ptabs" role="tablist" aria-label="Panels"></div>
   <div id="panel" class="card"></div>
 </section>
 
+<div id="sheet" hidden><div class="shbg"></div><div class="shc" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="shh"><b id="shT"></b><button id="shX">Done</button></div><div id="shB"></div></div></div>
 <script>
 {
 // ================= data =================
@@ -424,26 +441,26 @@ const semi=x=>Math.pow(2,x/12);
 function done(src,...nodes){src.onended=()=>{for(const n of nodes)try{n.disconnect()}catch(e){}}}
 
 function kick(g,t,v){const P=state.tc.kick,fe=44*semi(P.tune),o=g.ctx.createOscillator();o.frequency.setValueAtTime(fe*(2.2+P.punch*5),t);o.frequency.exponentialRampToValueAtTime(fe,t+.1);
-  const e=env(g,t,v,.55*P.decay),sh=shp(g,P.drive,6);o.connect(e);e.connect(sh);sh.connect(g.bus.kick);o.start(t);o.stop(t+.6*P.decay+.1);
-  const n=nz(g,t,.03),h=filt(g,'highpass',2500),ce=env(g,t,.6*P.click*v,.015,.001);n.connect(h);h.connect(ce);ce.connect(g.bus.kick);
+  const e=env(g,t,v,.55*P.decay),sh=shp(g,P.drive,6);o.connect(e);e.connect(sh);sh.connect(bus(g,'kick'));o.start(t);o.stop(t+.6*P.decay+.1);
+  const n=nz(g,t,.03),h=filt(g,'highpass',2500),ce=env(g,t,.6*P.click*v,.015,.001);n.connect(h);h.connect(ce);ce.connect(bus(g,'kick'));
   const dep=state.fx.duck*.8;if(dep>0&&g.ctx.createConstantSource){const cs=g.ctx.createConstantSource(),dg=g.ctx.createGain();dg.gain.setValueAtTime(0,t);dg.gain.linearRampToValueAtTime(-dep,t+.006);dg.gain.setTargetAtTime(0,t+.05,.07);cs.connect(dg);dg.connect(g.duck.gain);cs.start(t);cs.stop(t+.6);done(cs,dg)}
   done(o,sh)}
 function snare(g,t,v){const P=state.tc.snare,n=nz(g,t,.6*P.decay+.1),bp=filt(g,'bandpass',1200*Math.pow(3.3,P.tone),.6),e=env(g,t,v*(.5+P.snap*.6),.42*P.decay),sh=shp(g,.6,3);
-  n.connect(bp);bp.connect(e);e.connect(sh);sh.connect(g.bus.snare);done(n,sh);
+  n.connect(bp);bp.connect(e);e.connect(sh);sh.connect(bus(g,'snare'));done(n,sh);
   const o=g.ctx.createOscillator();o.type='triangle';const f=190*semi(P.tune);o.frequency.setValueAtTime(f*1.3,t);o.frequency.exponentialRampToValueAtTime(f,t+.05);const oe=env(g,t,v*(.9-P.snap*.5),.13);o.connect(oe);oe.connect(sh);o.start(t);o.stop(t+.2)}
-function clap(g,t,v){const P=state.tc.clap,bp=filt(g,'bandpass',900*Math.pow(2.5,P.tone),1.1);bp.connect(g.bus.clap);
+function clap(g,t,v){const P=state.tc.clap,bp=filt(g,'bandpass',900*Math.pow(2.5,P.tone),1.1);bp.connect(bus(g,'clap'));
   for(const [d,pk,dc] of [[0,.8,.02],[.011,.7,.02],[.023,.9,.3*P.decay]]){const n=nz(g,t+d,dc+.05),e=env(g,t+d,pk*v,dc,.001);n.connect(e);e.connect(bp);if(d>.02)done(n,bp)}}
-function hat(g,t,v,open){const P=state.tc[open?'ohat':'hat'],n=nz(g,t,(open?.5:.08)*P.decay+.05),h=filt(g,'highpass',5000+P.tone*6000),e=env(g,t,v*(open?.5:.6),(open?.45:.05)*P.decay,.001);n.connect(h);h.connect(e);e.connect(g.bus[open?'ohat':'hat']);done(n,e)}
+function hat(g,t,v,open){const P=state.tc[open?'ohat':'hat'],n=nz(g,t,(open?.5:.08)*P.decay+.05),h=filt(g,'highpass',5000+P.tone*6000),e=env(g,t,v*(open?.5:.6),(open?.45:.05)*P.decay,.001);n.connect(h);h.connect(e);e.connect(bus(g,open?'ohat':'hat'));done(n,e)}
 function ride(g,t,v){const P=state.tc.ride,end=t+1.4*P.decay,h=filt(g,'highpass',900),e=env(g,t,.32*v,1.3*P.decay,.001),m=semi(P.tune);
   let lo;for(const f of [3150,4210,5370,6830,2380]){const o=osc(g,'square',f*m,t,end),gg=gain(g,.08);o.connect(gg);gg.connect(h);lo=o}done(lo,e);
-  h.connect(e);e.connect(g.bus.ride);const p=osc(g,'sine',1180*m,t,t+.2),pe=env(g,t,.3*v,.18);p.connect(pe);pe.connect(g.bus.ride);
-  const n=nz(g,t,.9),nh=filt(g,'highpass',6500),ne=env(g,t,.12*v,.8);n.connect(nh);nh.connect(ne);ne.connect(g.bus.ride);done(p,pe);done(n,ne)}
+  h.connect(e);e.connect(bus(g,'ride'));const p=osc(g,'sine',1180*m,t,t+.2),pe=env(g,t,.3*v,.18);p.connect(pe);pe.connect(bus(g,'ride'));
+  const n=nz(g,t,.9),nh=filt(g,'highpass',6500),ne=env(g,t,.12*v,.8);n.connect(nh);nh.connect(ne);ne.connect(bus(g,'ride'));done(p,pe);done(n,ne)}
 function cow(g,t,v){const P=state.tc.cow,m=semi(P.tune),bp=filt(g,'bandpass',1100*m,1.2),e=env(g,t,.6*v,.28*P.decay);
-  let o;for(const f of [540,800]){o=osc(g,'square',f*m,t,t+.3*P.decay+.05);o.connect(bp)}bp.connect(e);e.connect(g.bus.cow);done(o,e)}
+  let o;for(const f of [540,800]){o=osc(g,'square',f*m,t,t+.3*P.decay+.05);o.connect(bp)}bp.connect(e);e.connect(bus(g,'cow'));done(o,e)}
 function bass808(g,t,f,dur,prev,slide,v){const P=state.tc.b808,o=g.ctx.createOscillator(),end=t+dur;
   if(slide&&prev){o.frequency.setValueAtTime(prev,t);o.frequency.exponentialRampToValueAtTime(f,t+P.glide)}else{o.frequency.setValueAtTime(f*(1+P.punch),t);o.frequency.exponentialRampToValueAtTime(f,t+.06)}
   const e=g.ctx.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.004);e.gain.exponentialRampToValueAtTime(Math.max(.03,Math.exp(-dur*.9/P.decay))*v,end);e.gain.linearRampToValueAtTime(0,end+.03);
-  const sh=shp(g,P.drive,7);sh.oversample='2x';const lp=filt(g,'lowpass',P.tone);o.connect(e);e.connect(sh);sh.connect(lp);lp.connect(g.bus.b808);o.start(t);o.stop(end+.05);done(o,lp)}
+  const sh=shp(g,P.drive,7);sh.oversample='2x';const lp=filt(g,'lowpass',P.tone);o.connect(e);e.connect(sh);sh.connect(lp);lp.connect(bus(g,'b808'));o.start(t);o.stop(end+.05);done(o,lp)}
 function wobble(g,t,f,dur,type,v){const P=state.tc.wob,c=g.ctx,W=WOB[type]||WOB.yuk,end=t+dur,mix=gain(g,.45),oscs=[];
   const add=(tp,mul,det,gn)=>{const o=c.createOscillator();o.type=tp;o.frequency.value=f*mul;o.detune.value=det;const gg=gain(g,gn);o.connect(gg);gg.connect(mix);oscs.push(o)};
   const sw=1-P.shape;add('sawtooth',1,0,.35*sw+.05);add('sawtooth',1,P.spread,.35*sw+.05);add('sawtooth',1,-P.spread,.35*sw+.05);add('sawtooth',2,P.spread/3,.15);add('square',.5,0,.2+.4*P.shape);add('square',1,-P.spread/2,.35*P.shape);
@@ -461,9 +478,9 @@ function wobble(g,t,f,dur,type,v){const P=state.tc.wob,c=g.ctx,W=WOB[type]||WOB.
   const sh=c.createWaveShaper();sh.curve=g.fold;sh.oversample='2x';pre.connect(sh);
   const e=c.createGain(),pk=.7*v;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(pk,t+.004);
   if(W.k){e.gain.setValueAtTime(pk,t+dur*.82);e.gain.exponentialRampToValueAtTime(.001,end)}else{e.gain.setValueAtTime(pk,Math.max(t+.005,end-.012));e.gain.linearRampToValueAtTime(0,end)}
-  sh.connect(e);const sg=gain(g,P.sub*.9);sub.connect(sg);sg.connect(e);e.connect(g.bus.wob);
+  sh.connect(e);const sg=gain(g,P.sub*.9);sub.connect(sg);sg.connect(e);e.connect(bus(g,'wob'));
   for(const o of oscs){o.start(t);o.stop(end+.03)}done(sub,e)}
-function mel(g,t,f,dur,v){const P=state.tc.bell,c=g.ctx,dec=P.decay,out=g.bus.bell;f*=semi(P.tune);
+function mel(g,t,f,dur,v){const P=state.tc.bell,c=g.ctx,dec=P.decay,out=bus(g,'bell');f*=semi(P.tune);
   const end=t+Math.max(dur,.1)+3.2*dec,wo=osc(g,'sine',.6+Math.random()*.3,t,end),wg=gain(g,P.wow*28);wo.connect(wg);
   const det=o=>{wg.connect(o.detune);return o};let e;
   switch(P.sound){
@@ -480,8 +497,8 @@ function choir(g,t,f,dur,v){const P=state.tc.choir,c=g.ctx,vw=VOW[P.vowel]||VOW.
   const mix=gain(g,.25),vib=osc(g,'sine',5,t,end+.7),vg=gain(g,14);vib.connect(vg);
   for(const d of [-P.spread,0,P.spread]){const o=osc(g,'sawtooth',f,t,end+.7);o.detune.value=d;vg.connect(o.detune);o.connect(mix)}
   const e=c.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.5*v,t+Math.min(P.attack,dur*.8));e.gain.setValueAtTime(.5*v,Math.max(end,t+Math.min(P.attack,dur*.8)+.01));e.gain.linearRampToValueAtTime(0,end+.6);
-  vw.forEach((fq,i)=>{const bp=filt(g,'bandpass',fq,9),gg=gain(g,[1.6,1,.5][i]);mix.connect(bp);bp.connect(gg);gg.connect(e)});e.connect(g.bus.choir);done(vib,e)}
-function fxs(g,t,type,dur,v){const c=g.ctx,f=freqOf('fx',0)*semi(state.tc.fx.tune),end=t+dur,out=g.bus.fx;
+  vw.forEach((fq,i)=>{const bp=filt(g,'bandpass',fq,9),gg=gain(g,[1.6,1,.5][i]);mix.connect(bp);bp.connect(gg);gg.connect(e)});e.connect(bus(g,'choir'));done(vib,e)}
+function fxs(g,t,type,dur,v){const c=g.ctx,f=freqOf('fx',0)*semi(state.tc.fx.tune),end=t+dur,out=bus(g,'fx');
   if(type==='riser'){const n=nz(g,t,dur+.05),bp=filt(g,'bandpass',200,3);bp.frequency.setValueAtTime(200,t);bp.frequency.exponentialRampToValueAtTime(9000,end);
     const s=c.createOscillator();s.type='sawtooth';s.frequency.setValueAtTime(f/2,t);s.frequency.exponentialRampToValueAtTime(f*2,end);s.start(t);s.stop(end+.02);const sl=filt(g,'lowpass',2500),sg=gain(g,.25);s.connect(sl);sl.connect(sg);sg.connect(bp);
     const e=c.createGain();e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(.7*v,end);e.gain.linearRampToValueAtTime(0,end+.03);n.connect(bp);bp.connect(e);e.connect(out)}
@@ -549,11 +566,11 @@ function paintLive(hit){
   if(live.k!==state.cur)return;
   document.querySelectorAll(`#grid [data-s="${live.s}"]`).forEach(e=>{e.classList.add('ph');if(hit&&e.classList.contains('f')){e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')}})}
 let padPrev=null;
-function hitAt(g,id,v,t,steps){const sd=60/state.bpm/4;if(v==null||v===0)return;
+function hitAt(g,id,v,t,steps,pm=1){const sd=60/state.bpm/4;if(v==null||v===0)return;
   if(DFN[id])DFN[id](g,t,v===2?1.15:.85);else if(id==='hat'){if(v===2)for(let i=0;i<3;i++)hat(g,t+i*sd/3,.7);else hat(g,t,.85)}else if(id==='ohat')hat(g,t,v===2?1.15:.85,1);
-  else if(id==='b808'){const f=freqOf('b808',v.n);bass808(g,t,f,(steps||v.l)*sd,padPrev,v.s,1);padPrev=f}
-  else if(id==='wob')wobble(g,t,freqOf('wob',v.n),Math.max(steps||v.l,1)*sd,v.t,1);
-  else if(id==='bell')mel(g,t,freqOf('bell',v.n),(v.l||2)*sd,1);else if(id==='choir')choir(g,t,freqOf('choir',v.n),(steps||v.l)*sd,1);else if(id==='fx')fxs(g,t,v.t,(steps||v.l)*sd,1)}
+  else if(id==='b808'){const f=freqOf('b808',v.n)*pm;bass808(g,t,f,(steps||v.l)*sd,padPrev,v.s,1);padPrev=f}
+  else if(id==='wob')wobble(g,t,freqOf('wob',v.n)*pm,Math.max(steps||v.l,1)*sd,v.t,1);
+  else if(id==='bell')mel(g,t,freqOf('bell',v.n)*pm,(v.l||2)*sd,1);else if(id==='choir')choir(g,t,freqOf('choir',v.n)*pm,(steps||v.l)*sd,1);else if(id==='fx')fxs(g,t,v.t,(steps||v.l)*sd,1)}
 function audition(id,val){if(playing)return;const g=ctx();if(typeof val!=='object')return hitAt(g,id,val||1,g.ctx.currentTime+.02);
   hitAt(g,id,val,g.ctx.currentTime+.02,Math.min(val.l||2,id==='fx'?16:8))}
 function clipAt(g,cl,t0){const sd=60/state.bpm/4,now=g.ctx.currentTime+.005;
@@ -598,7 +615,7 @@ function cellInfo(t,p,s){const v=p[t.id][s];
   if(t.k==='mel')return v?{f:1,txt:noteName('bell',v.n)}:{};
   if(v){const txt=t.k==='wob'?WOB[v.t]?.a:t.k==='fx'?FXT[v.t]?.a:noteName(t.id,v.n)+(t.k==='b808'&&v.s?'~':'');return{f:1,txt}}
   for(let j=s-1;j>=0;j--){const q=p[t.id][j];if(q)return runLen(p[t.id],j,p.len,q.l)>s-j?{tail:1}:{}}return{}}
-function render(){renderMain();renderPanel();renderLesson();paintLive()}
+function render(){renderMain();renderPanel();renderLesson();renderSheet();paintLive()}
 function renderMain(){
   const p=P(),n=norm();
   $('bpmV').textContent=state.bpm;
@@ -799,26 +816,61 @@ $('panel').addEventListener('keydown',e=>{if(e.target.id!=='xy')return;const F=s
 function loopHas(){const L=state.loop;return TR.some(t=>L[t.id].slice(0,L.len).some(Boolean))}
 function loopClip(){const L=state.loop,tracks=TR.map(t=>t.id).filter(id=>L[id].slice(0,L.len).some(Boolean));if(!tracks.length)return null;const data={};for(const id of tracks)data[id]=clone(L[id].slice(0,L.len));return{name:'Your loop',len:L.len,tracks,data,merge:1}}
 function flash(e){e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl')}
+function buzz(){try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}}
 function renderStrip(){const el=$('lstrip');if(!el)return;const L=state.loop;el.style.gridTemplateColumns=`repeat(${L.len},minmax(0,1fr))`;
-  let h='';for(let s=0;s<L.len;s++){h+=`<div data-ls="${s}" class="${Math.floor(s/4)%2?'b':''}">${TR.filter(t=>L[t.id][s]).map(t=>`<i style="background:${t.c}"></i>`).join('')}</div>`}el.innerHTML=h;
-  const has=loopFull;['lDrop','lMerge','lSave'].forEach(id=>{const b=$(id);if(b)b.disabled=!has})}
-function renderPads(){const L=state.loop,R=state.rec;
-  let h=`<div class="rec"><button id="recB" class="${recOn?'on':''}" aria-label="${recOn?'Stop recording':'Record'}"><i></i></button>
-   <div class="t"><b>${recOn?'Recording':'Loop recorder'}</b><div class="muted">${recOn?'Tap pads in time. Each pass layers on top.':'Press record, then tap pads in time with the beat.'}</div></div>
-   <div class="seg"><button data-ll="16" class="${L.len===16?'on':''}">1 bar</button><button data-ll="32" class="${L.len===32?'on':''}">2 bars</button></div>
-   <div class="seg" title="Snap taps to"><button data-q="1" class="${R.q===1?'on':''}">1/16</button><button data-q="2" class="${R.q===2?'on':''}">1/8</button></div>
-   <button id="rClick" class="${R.click?'on':''}">Click</button><button id="rMon" class="${R.mon?'on':''}">Hear loop</button></div>
-  <div id="lstrip" aria-label="Recorded loop"></div>
-  <div class="row2" style="margin:0"><button id="lDrop">Drop into grid</button><button id="lMerge">Merge into pattern ${state.cur}</button><button id="lSave">Save to My loops</button><button id="lClr">Clear loop</button></div>
-  <div class="padbar"><div class="seg"><button id="pPlay" class="${ui.padEdit?'':'on'}">Play</button><button id="pEdit" class="${ui.padEdit?'on':''}">Edit pads</button></div>
-   <div class="bpm"><button id="pMinus" aria-label="Fewer pads">−</button><div><b>${state.padN}</b><small>pads</small></div><button id="pPlus" aria-label="More pads">+</button></div>
-   <select id="kit" aria-label="Load a pad kit"><option value="">Load a kit…</option>${KITS.map(([n],i)=>`<option value="${i}">${n}</option>`).join('')}</select></div>
-  <div id="pads">${state.pads.slice(0,state.padN).map((p,i)=>`<button class="pad${ui.padEdit&&state.padSel===i?' esel':''}" data-pad="${i}" style="--c:${padColor(p)}"><kbd>${PADKEYS[i].toUpperCase()}</kbd><b>${esc(p.name)}</b><span>${padSub(p)===p.name?'':esc(padSub(p))}</span></button>`).join('')}</div>
-  ${ui.padEdit?padEditor():`<p class="muted" style="text-align:center">${ui.padEdit?'':'Tap “Edit pads” to change what each pad plays.'}</p>`}`;
-  $('padsv').innerHTML=h;renderStrip()}
-function padEditor(){const i=state.padSel,p=state.pads[i];if(!p)return'';
-  let h=`<div class="card" style="margin-top:14px;max-width:600px;margin-inline:auto"><h2>Pad ${i+1}</h2>
-   <div class="seg" style="margin-bottom:8px"><button data-pt="sound" class="${p.type==='sound'?'on':''}">Sound</button><button data-pt="clip" class="${p.type==='clip'?'on':''}">Clip</button><button data-pt="loop" class="${p.type==='loop'?'on':''}">My loop</button></div>`;
+  let h='';for(let s=0;s<L.len;s++)h+=`<div data-ls="${s}" class="${Math.floor(s/4)%2?'b':''}">${TR.filter(t=>L[t.id][s]).map(t=>`<i style="background:${t.c}"></i>`).join('')}</div>`;el.innerHTML=h;lessonCheck()}
+function renderPads(){
+  $('padsv').innerHTML=`<div class="pvtop"><button id="recB" class="${recOn?'on':''}" aria-label="${recOn?'Stop recording':'Record a loop'}"><i></i></button>
+    <div class="pvmid"><div class="pvlab">${recOn?'<b>Recording</b> · tap pads in time':loopFull?`Loop: ${state.loop.len/16} bar${state.loop.len>16?'s':''} · pattern ${state.cur} playing`:`Hold a pad 2 s to move it, 3 s to edit · pattern ${state.cur}`}</div><div id="lstrip" aria-label="Recorded loop"></div></div>
+    <button id="pvOpt">Loop &amp; pads</button></div>
+  <div id="padArea"><div id="pads">${state.pads.slice(0,state.padN).map((p,i)=>`<button class="pad" data-pad="${i}" style="--c:${padColor(p)}"><kbd>${PADKEYS[i].toUpperCase()}</kbd>${p.mod&&modOn(p)?'<em>~</em>':''}<b>${esc(p.name)}</b><span>${padSub(p)===p.name?'':esc(padSub(p))}</span></button>`).join('')}</div></div>`;
+  renderStrip();fitPads()}
+function fitPads(){const A=$('padArea'),G2=$('pads');if(!A||!G2||state.view!=='pads')return;const n=state.padN,cols=n<=4?n:n<=6?3:4,rows=Math.ceil(n/cols),r=A.getBoundingClientRect(),gap=r.width>600?14:8;
+  const sz=Math.max(48,Math.floor(Math.min((r.width-gap*(cols-1))/cols,(r.height-16-gap*(rows-1))/rows)));G2.style.gridTemplateColumns=`repeat(${cols},${sz}px)`;G2.style.gridAutoRows=sz+'px';G2.style.gap=gap+'px'}
+// ----- per-pad modulation -----
+const MOD0={vol:1,pitch:0,cut:1,res:0,lfo:'off',depth:.5,pan:0,rat:1,rr:'1/16'};
+const padMod=p=>Object.assign({},MOD0,p.mod||{});
+const modOn=p=>{const m=padMod(p);return m.vol!==1||m.pitch||m.cut<.999||m.res||m.lfo!=='off'||m.pan||m.rat>1};
+let ROUTE=null;function bus(g,id){return ROUTE&&ROUTE.g===g&&ROUTE.id===id?ROUTE.node:g.bus[id]}
+const TUNED={kick:'tune',snare:'tune',ride:'tune',cow:'tune',fx:'tune',bell:'tune',choir:'tune'};
+function padHit(g,p,t,len){const m=padMod(p),id=p.id,c=g.ctx,sd=60/state.bpm/4;
+  const steps=OBJ(KIND(id))?(len||p.v.l||2):0,life=Math.max(3,(steps||2)*sd*m.rat+4);let node=null;
+  if(m.vol!==1||m.cut<.999||m.res||m.lfo!=='off'||m.pan){const gn=gain(g,m.vol),base=120*Math.pow(20000/120,m.cut),f=filt(g,'lowpass',base,.7+m.res*14),pn=c.createStereoPanner();pn.pan.value=m.pan;
+    gn.connect(f);f.connect(pn);pn.connect(g.bus[id]);
+    if(m.lfo!=='off'){const lf=c.createOscillator(),lg=gain(g,base*m.depth*.92);lf.frequency.value=(state.bpm/60)/DTIMES[m.lfo];lf.connect(lg);lg.connect(f.frequency);lf.start(t);lf.stop(t+life)}
+    const k=c.createConstantSource();k.start(t);k.stop(t+life);k.onended=()=>{try{pn.disconnect()}catch(e){}};node=gn}
+  const tk=TUNED[id]&&!OBJ(KIND(id))||id==='fx'?TUNED[id]:null,old=tk?state.tc[id][tk]:0;if(tk)state.tc[id][tk]=old+m.pitch;
+  const iv=m.rr==='1/32'?sd/2:sd,st=m.rat>1&&steps?Math.max(1,Math.min(steps,iv/sd)):steps;
+  ROUTE=node?{g,id,node}:null;try{for(let r=0;r<m.rat;r++)hitAt(g,id,p.v,t+r*iv,st,semi(m.pitch))}finally{ROUTE=null;if(tk)state.tc[id][tk]=old}}
+// ----- recording -----
+function nearest(now){let b=null;for(const x of hist)if(!b||Math.abs(x.t-now)<Math.abs(b.t-now))b=x;return b}
+function recWrite(id,v,p){const L=state.loop;L[id][p]=OBJ(KIND(id))?clone(v):v}
+function trigPad(i){const p=state.pads[i];if(!p)return;const g=ctx(),now=g.ctx.currentTime,q=playing?nearest(now):null;
+  if(p.type==='sound')padHit(g,p,now+.005);else{const cl=padClip(p);if(!cl)return;clipAt(g,cl,q?q.t:now+.02)}
+  if(recOn&&q){const L=state.loop.len;let gs=q.g;if(state.rec.q===2)gs=Math.round(gs/2)*2;const pos=((gs%L)+L)%L,m=padMod(p);
+    if(p.type==='sound'){const n=m.rr==='1/16'?m.rat:1;for(let r=0;r<n;r++)recWrite(p.id,p.v,(pos+r)%L)}
+    else{const cl=padClip(p);for(const tr of cl.tracks)for(let k=0;k<cl.len;k++){const v=cl.data[tr][k];if(v)recWrite(tr,v,(pos+k)%L)}}
+    loopFull=true;renderStrip();persist()}}
+function previewPad(p){const g=ctx(),t=g.ctx.currentTime+.02;if(p.type==='sound')padHit(g,p,t,OBJ(KIND(p.id))?Math.min(p.v.l||2,16):0);else{const cl=padClip(p);if(cl)clipAt(g,cl,t)}}
+function toggleRec(){if(recOn){recOn=false;persist();render();if(loopFull)toast('Loop recorded. Tap “Loop & pads” to drop, merge or save it.');return}commit();if(!playing)start();recOn=true;render()}
+// ----- sheet (pad settings, loop options) -----
+function openSheet(o){ui.sheet=o;renderSheet();const c=document.querySelector('#sheet .shc');if(c)c.scrollTop=0}
+function closeSheet(){ui.sheet=null;renderSheet()}
+function renderSheet(){const el=$('sheet');if(!ui.sheet){el.hidden=true;return}const card=el.querySelector('.shc'),keep=card.scrollTop;el.hidden=false;let t='',h='';
+  if(ui.sheet.kind==='pad'){const i=ui.sheet.i,p=state.pads[i];if(!p){closeSheet();return}const tab=ui.sheet.tab||'sound';t=`Pad ${i+1}: ${esc(p.name)}`;
+    h=`<div class="seg" style="margin-bottom:10px"><button data-st="sound" class="${tab==='sound'?'on':''}">Sound</button><button data-st="mod" class="${tab==='mod'?'on':''}">Modulate</button></div>`;
+    h+=tab==='sound'?padSound(p):padModHtml(p);
+    h+=`<div class="row2"><button id="pe_test" class="on">Test</button><button id="pe_copy">Copy to next pad</button></div>`}
+  else{const L=state.loop,R=state.rec;t='Loop and pads';
+    h=`<h3 style="margin-top:0">Your loop</h3><div class="row2" style="margin-top:0"><button id="lDrop" ${loopFull?'':'disabled'}>Drop into grid</button><button id="lMerge" ${loopFull?'':'disabled'}>Merge into pattern ${state.cur}</button><button id="lSave" ${loopFull?'':'disabled'}>Save to My loops</button><button id="lClr">Clear loop</button></div>
+     <h3>Recording</h3><div class="row2" style="margin-top:0"><div class="seg"><button data-ll="16" class="${L.len===16?'on':''}">1 bar</button><button data-ll="32" class="${L.len===32?'on':''}">2 bars</button></div>
+      <div class="seg"><button data-q="1" class="${R.q===1?'on':''}">Snap 1/16</button><button data-q="2" class="${R.q===2?'on':''}">Snap 1/8</button></div><button id="rClick" class="${R.click?'on':''}">Click</button><button id="rMon" class="${R.mon?'on':''}">Hear loop</button></div>
+     <h3>Beat under the pads</h3><div class="fld"><label for="pvPat">Pattern</label><select id="pvPat">${KEYS.map(k=>`<option value="${k}"${k===state.cur?' selected':''}>${k} · ${esc(state.patterns[k].name)}</option>`).join('')}</select><span></span></div>
+     <h3>Pads</h3><div class="row2" style="margin-top:0"><div class="bpm"><button id="pMinus" aria-label="Fewer pads">−</button><div><b>${state.padN}</b><small>pads</small></div><button id="pPlus" aria-label="More pads">+</button></div>
+      <select id="kit" aria-label="Load a pad kit"><option value="">Load a kit…</option>${KITS.map(([n],i)=>`<option value="${i}">${n}</option>`).join('')}</select></div>
+     <p class="muted">Hold a pad 2 seconds to lift it, then drag it onto another pad to swap. Hold 3 seconds without moving to open its settings. A bar along the bottom of the pad shows how long you have held.</p>`}
+  $('shT').textContent='';$('shT').insertAdjacentHTML('afterbegin',t);$('shB').innerHTML=h;card.scrollTop=keep}
+function padSound(p){let h=`<div class="seg" style="margin-bottom:8px"><button data-pt="sound" class="${p.type==='sound'?'on':''}">Sound</button><button data-pt="clip" class="${p.type==='clip'?'on':''}">Clip</button><button data-pt="loop" class="${p.type==='loop'?'on':''}">My loop</button></div>`;
   if(p.type==='sound'){const id=p.id,v=p.v,k=KIND(id);
     h+=`<div class="fld"><label for="pe_tr">Track</label><select id="pe_tr">${TR.map(t=>`<option value="${t.id}"${t.id===id?' selected':''}>${t.name}</option>`).join('')}</select><span></span></div>`;
     if(!OBJ(k))h+=`<div class="seg" style="margin:6px 0"><button data-pv="1" class="${v!==2?'on':''}">Hit</button><button data-pv="2" class="${v===2?'on':''}">${id==='hat'?'Triple roll':'Hard hit'}</button></div>`;
@@ -828,67 +880,90 @@ function padEditor(){const i=state.padSel,p=state.pads[i];if(!p)return'';
       if(LENK.includes(id))h+=knob('pe_l','Length',1,32,1,v.l,'');
       if(id==='b808')h+=`<div class="row2" style="margin:4px 0"><button id="pe_s" class="${v.s?'on':''}">Slide from last 808: ${v.s?'on':'off'}</button></div>`}}
   if(p.type==='clip')h+=`<div class="fld"><label for="pe_clip">Clip</label><select id="pe_clip">${CATS.filter(c=>c!=='My loops').map(c=>`<optgroup label="${c}">${CLIPS.map((x,j)=>x.cat!==c?'':`<option value="${j}"${p.clip===j?' selected':''}>${x.name}</option>`).join('')}</optgroup>`).join('')}</select><span></span></div>`;
-  if(p.type==='loop')h+=state.loops.length?`<div class="fld"><label for="pe_loop">Loop</label><select id="pe_loop">${state.loops.map(x=>`<option value="${esc(x.id)}"${p.loop===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select><span></span></div>`:'<p class="muted">No saved loops yet. Record one above and tap “Save to My loops”.</p>';
-  h+=`<div class="fld"><label for="pe_name">Name</label><input type="text" id="pe_name" maxlength="16" value="${esc(p.name)}"><span></span></div>
-   <div class="row2"><button id="pe_test">Test</button><button id="pe_copy">Copy to next pad</button></div></div>`;return h}
-function nearest(now){let b=null;for(const x of hist)if(!b||Math.abs(x.t-now)<Math.abs(b.t-now))b=x;return b}
-function recWrite(id,v,p){const L=state.loop;L[id][p]=OBJ(KIND(id))?clone(v):v}
-function trigPad(i){const p=state.pads[i];if(!p)return;
-  if(ui.padEdit){if(state.padSel!==i){state.padSel=i;render()}previewPad(p);return}
-  const g=ctx(),now=g.ctx.currentTime,q=playing?nearest(now):null;
-  if(p.type==='sound')hitAt(g,p.id,p.v,now+.005);
-  else{const cl=padClip(p);if(!cl)return;clipAt(g,cl,q?q.t:now+.02)}
-  if(recOn&&q){const L=state.loop.len;let gs=q.g;if(state.rec.q===2)gs=Math.round(gs/2)*2;const pos=((gs%L)+L)%L;
-    if(p.type==='sound')recWrite(p.id,p.v,pos);else{const cl=padClip(p);for(const tr of cl.tracks)for(let k=0;k<cl.len;k++){const v=cl.data[tr][k];if(v)recWrite(tr,v,(pos+k)%L)}}
-    loopFull=true;renderStrip();persist()}}
-function previewPad(p){const g=ctx(),t=g.ctx.currentTime+.02;if(p.type==='sound')hitAt(g,p.id,p.v,t,OBJ(KIND(p.id))?Math.min(p.v.l||2,16):0);else{const cl=padClip(p);if(cl)clipAt(g,cl,t)}}
-function setPad(fn){commit();const p=state.pads[state.padSel];fn(p);if(!p.custom)p.name=autoName(p);changed();previewPad(p)}
-function toggleRec(){if(recOn){recOn=false;persist();render();return}commit();if(!playing)start();recOn=true;render()}
-
-const pv=$('padsv');
-pv.addEventListener('pointerdown',e=>{const b=e.target.closest('.pad');if(!b)return;e.preventDefault();b.classList.add('down');trigPad(+b.dataset.pad);if(!ui.padEdit)flash(b)});
-const padUp=e=>{const b=e.target.closest&&e.target.closest('.pad');if(b)b.classList.remove('down')};
-['pointerup','pointercancel','pointerout'].forEach(ev=>pv.addEventListener(ev,padUp));
+  if(p.type==='loop')h+=state.loops.length?`<div class="fld"><label for="pe_loop">Loop</label><select id="pe_loop">${state.loops.map(x=>`<option value="${esc(x.id)}"${p.loop===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select><span></span></div>`:'<p class="muted">No saved loops yet. Record one, then use “Save to My loops”.</p>';
+  return h+`<div class="fld"><label for="pe_name">Name</label><input type="text" id="pe_name" maxlength="16" value="${esc(p.name)}"><span></span></div>`}
+function padModHtml(p){if(p.type!=='sound')return '<p class="muted">Modulation works on Sound pads. Switch this pad to Sound to use it.</p>';const m=padMod(p);
+  return `<p class="muted" style="margin:0 0 6px">Shapes how this pad sounds when you play it. Recorded loops keep the notes but not these settings.</p>
+   ${knob('m_vol','Volume',0,1.5,.01,m.vol,'data-m="vol"')}${knob('m_pitch','Pitch',-12,12,1,m.pitch,'data-m="pitch"')}${knob('m_cut','Filter',0,1,.01,m.cut,'data-m="cut"')}${knob('m_res','Resonance',0,1,.01,m.res,'data-m="res"')}
+   <div class="fld"><label for="m_lfo">Filter wobble</label><select id="m_lfo">${['off','1/4','1/8','1/8T','1/16'].map(x=>`<option value="${x}"${m.lfo===x?' selected':''}>${x==='off'?'Off':x+' notes'}</option>`).join('')}</select><span></span></div>
+   ${knob('m_depth','Wobble depth',0,1,.01,m.depth,'data-m="depth"')}${knob('m_pan','Pan',-1,1,.01,m.pan,'data-m="pan"')}
+   <div class="fld"><span>Repeat</span><div class="seg">${[1,2,3,4].map(n=>`<button data-rat="${n}" class="${m.rat===n?'on':''}">${n===1?'Off':'×'+n}</button>`).join('')}</div><span></span></div>
+   <div class="fld"><span>Repeat speed</span><div class="seg"><button data-rr="1/16" class="${m.rr==='1/16'?'on':''}">1/16</button><button data-rr="1/32" class="${m.rr==='1/32'?'on':''}">1/32</button></div><span></span></div>
+   <div class="row2"><button id="m_reset">Reset modulation</button></div>`}
+const SP=()=>state.pads[ui.sheet&&ui.sheet.i];
+function setPad(fn,noPreview){commit();const p=SP();if(!p)return;fn(p);if(!p.custom)p.name=autoName(p);changed();if(!noPreview)previewPad(p)}
+function setMod(k,v){const p=SP();if(!p)return;p.mod=Object.assign(padMod(p),{[k]:v})}
+// ----- pad gestures: tap plays, hold lifts to move, longer hold opens settings -----
+const pv=$('padsv');let gest=null;
+pv.addEventListener('pointerdown',e=>{const b=e.target.closest('.pad');if(!b)return;e.preventDefault();const i=+b.dataset.pad;b.classList.add('down');trigPad(i);flash(b);
+  if(gest)return;try{b.setPointerCapture(e.pointerId)}catch(x){}
+  gest={id:e.pointerId,i,b,x:e.clientX,y:e.clientY,lift:false,drag:false,tgt:null};
+  b.classList.add('hold');gest.t1=setTimeout(()=>{if(gest&&gest.b===b){gest.lift=true;b.classList.add('lift');buzz();toast('Drag onto another pad to swap. Keep holding to edit.')}},2000);
+  gest.t2=setTimeout(()=>{if(gest&&gest.b===b&&!gest.drag){const k=gest.i;endGest(true);buzz();openSheet({kind:'pad',i:k,tab:'sound'})}},3000)});
+pv.addEventListener('pointermove',e=>{if(!gest||e.pointerId!==gest.id)return;const dx=e.clientX-gest.x,dy=e.clientY-gest.y,d=Math.hypot(dx,dy);
+  if(!gest.lift){if(d>16){clearTimeout(gest.t1);clearTimeout(gest.t2);gest.b.classList.remove('hold')}return}
+  if(d>10&&!gest.drag){gest.drag=true;clearTimeout(gest.t2);gest.b.classList.remove('hold');gest.b.classList.add('drag')}
+  if(!gest.drag)return;gest.b.style.transform=`translate(${dx}px,${dy}px) scale(1.06)`;gest.b.style.pointerEvents='none';
+  const el=document.elementFromPoint(e.clientX,e.clientY),t=el&&el.closest?el.closest('.pad'):null;
+  document.querySelectorAll('.pad.over').forEach(x=>x.classList.remove('over'));gest.tgt=null;if(t&&t!==gest.b){t.classList.add('over');gest.tgt=+t.dataset.pad}});
+function endGest(silent){if(!gest)return;clearTimeout(gest.t1);clearTimeout(gest.t2);const g=gest;gest=null;g.b.classList.remove('lift','drag','down','hold');g.b.style.transform='';g.b.style.pointerEvents='';
+  document.querySelectorAll('.pad.over').forEach(x=>x.classList.remove('over'));
+  if(!silent&&g.drag&&g.tgt!=null&&g.tgt!==g.i){commit();const a=state.pads;[a[g.i],a[g.tgt]]=[a[g.tgt],a[g.i]];changed();toast(`Moved pad ${g.i+1} to spot ${g.tgt+1}.`)}}
+pv.addEventListener('pointerup',e=>{const b=e.target.closest&&e.target.closest('.pad');if(b)b.classList.remove('down');if(gest&&e.pointerId===gest.id)endGest(false)});
+pv.addEventListener('pointercancel',e=>{document.querySelectorAll('.pad.down').forEach(x=>x.classList.remove('down'));if(gest&&e.pointerId===gest.id)endGest(true)});
 pv.addEventListener('contextmenu',e=>{if(e.target.closest('.pad'))e.preventDefault()});
 pv.addEventListener('click',e=>{const T=e.target.closest('button');if(!T)return;
   if(T.classList.contains('pad')){if(e.detail===0)trigPad(+T.dataset.pad);return}
-  const L=state.loop;
-  if(T.id==='recB')toggleRec();
-  else if(T.dataset.ll){const n=+T.dataset.ll;if(n===L.len)return;commit();if(n===32)for(const t of TR)for(let s=0;s<16;s++)L[t.id][s+16]=clone(L[t.id][s]);L.len=n;changed()}
+  if(T.id==='recB')toggleRec();else if(T.id==='pvOpt')openSheet({kind:'loop'})});
+// ----- sheet events -----
+const sh=$('sheet');
+sh.addEventListener('click',e=>{if(e.target.classList.contains('shbg')||e.target.id==='shX'){closeSheet();return}
+  const T=e.target.closest('button');if(!T)return;const L=state.loop;
+  if(T.dataset.st){ui.sheet.tab=T.dataset.st;renderSheet();return}
+  if(T.dataset.ll){const n=+T.dataset.ll;if(n===L.len)return;commit();if(n===32)for(const t of TR)for(let s=0;s<16;s++)L[t.id][s+16]=clone(L[t.id][s]);L.len=n;changed()}
   else if(T.dataset.q){state.rec.q=+T.dataset.q;changed()}
   else if(T.id==='rClick'){state.rec.click=state.rec.click?0:1;changed()}
   else if(T.id==='rMon'){state.rec.mon=state.rec.mon?0:1;changed()}
-  else if(T.id==='lDrop'){const cl=loopClip();if(!cl)return;state.view='grid';if(state.tool!=='draw'){state.tool='draw';sel=null}render();startDrop(cl,'your loop');$('gridw').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
+  else if(T.id==='lDrop'){const cl=loopClip();if(!cl)return;closeSheet();state.view='grid';if(state.tool!=='draw'){state.tool='draw';sel=null}render();startDrop(cl,'your loop');$('gridw').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
   else if(T.id==='lMerge'){const cl=loopClip();if(!cl)return;place(cl,cl.tracks[0],0);sel=null;changed();toast(`Loop merged into pattern ${state.cur}.`)}
-  else if(T.id==='lSave'){const cl=loopClip();if(!cl)return;commit();const n=state.loops.length+1;state.loops.push(Object.assign(cl,{id:'l'+Date.now().toString(36),name:'Loop '+n}));changed();toast(`Saved as Loop ${n}. Find it under Clips › My loops, or put it on a pad.`)}
-  else if(T.id==='lClr'){commit();const n=L.len;state.loop=emp('Loop',n);changed()}
-  else if(T.id==='pPlay'){ui.padEdit=0;render()}else if(T.id==='pEdit'){ui.padEdit=1;render()}
-  else if(T.id==='pMinus'){if(state.padN>1){state.padN--;state.padSel=Math.min(state.padSel,state.padN-1);changed()}}
+  else if(T.id==='lSave'){const cl=loopClip();if(!cl)return;commit();const n=state.loops.length+1;state.loops.push(Object.assign(cl,{id:'l'+Date.now().toString(36),name:'Loop '+n}));changed();toast(`Saved as Loop ${n}. It is under Clips › My loops, and pads can play it.`)}
+  else if(T.id==='lClr'){commit();state.loop=emp('Loop',L.len);changed()}
+  else if(T.id==='pMinus'){if(state.padN>1){state.padN--;changed()}}
   else if(T.id==='pPlus'){if(state.padN<16){state.padN++;changed()}}
   else if(T.dataset.pt){setPad(p=>{const t=T.dataset.pt;if(t===p.type)return;p.type=t;p.custom=0;if(t==='sound'){p.id='kick';p.v=1}if(t==='clip')p.clip=0;if(t==='loop')p.loop=state.loops[0]?.id})}
   else if(T.dataset.pv){setPad(p=>p.v=+T.dataset.pv)}
   else if(T.dataset.pwt){setPad(p=>{p.v.t=T.dataset.pwt;if(WOB[p.v.t].r&&p.v.l<4)p.v.l=4})}
   else if(T.dataset.pft){setPad(p=>{p.v.t=T.dataset.pft;p.v.l={riser:16,impact:1,reverse:8,down:8,horn:2,stop:4}[p.v.t]})}
   else if(T.id==='pe_s'){setPad(p=>p.v.s=p.v.s?0:1)}
-  else if(T.id==='pe_test')previewPad(state.pads[state.padSel]);
-  else if(T.id==='pe_copy'){const i=state.padSel;if(i>=15)return;commit();state.pads[i+1]=clone(state.pads[i]);if(state.padN<i+2)state.padN=i+2;state.padSel=i+1;changed()}});
-pv.addEventListener('change',e=>{const T=e.target;
+  else if(T.dataset.rat){setPad(()=>setMod('rat',+T.dataset.rat))}
+  else if(T.dataset.rr){setPad(()=>setMod('rr',T.dataset.rr))}
+  else if(T.id==='m_reset'){setPad(p=>{delete p.mod})}
+  else if(T.id==='pe_test')previewPad(SP());
+  else if(T.id==='pe_copy'){const i=ui.sheet.i;if(i>=15)return;commit();state.pads[i+1]=clone(state.pads[i]);if(state.padN<i+2)state.padN=i+2;ui.sheet.i=i+1;changed();toast(`Copied to pad ${i+2}.`)}});
+sh.addEventListener('change',e=>{const T=e.target;
   if(T.id==='kit'&&T.value!==''){commit();state.pads=KITS[+T.value][1]();state.padN=16;toast(`${KITS[+T.value][0]} loaded.`);changed()}
+  else if(T.id==='pvPat'){state.cur=T.value;sel=null;changed()}
   else if(T.id==='pe_tr')setPad(p=>{p.id=T.value;p.v=OBJ(KIND(p.id))?clone(PDEF[p.id]):1})
   else if(T.id==='pe_n')setPad(p=>p.v.n=+T.value)
   else if(T.id==='pe_clip')setPad(p=>p.clip=+T.value)
   else if(T.id==='pe_loop')setPad(p=>p.loop=T.value)
-  else if(T.id==='pe_name'){commit();const p=state.pads[state.padSel],v=T.value.trim();p.custom=v?1:0;p.name=v||autoName(p);changed()}
-  else if(T.id==='pe_l')setPad(p=>p.v.l=+T.value)});
-pv.addEventListener('input',e=>{if(e.target.id==='pe_l'){const o=e.target.nextElementSibling;if(o)o.textContent=e.target.value}});
-$('views').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){state.view=b.dataset.view;if(state.view==='pads'){sel=null;anchor=null}changed()}});
+  else if(T.id==='pe_l')setPad(p=>p.v.l=+T.value)
+  else if(T.id==='m_lfo')setPad(p=>{const m=padMod(p);setMod('lfo',T.value);if(T.value!=='off'&&m.cut>.9)setMod('cut',.55)})
+  else if(T.dataset.m)setPad(()=>{},1)
+  else if(T.id==='pe_name'){commit();const p=SP(),v=T.value.trim();p.custom=v?1:0;p.name=v||autoName(p);changed()}});
+sh.addEventListener('input',e=>{const T=e.target;
+  if(T.id==='pe_l'){const o=T.nextElementSibling;if(o)o.textContent=T.value}
+  if(T.dataset.m){commitSlide();setMod(T.dataset.m,+T.value);const o=T.nextElementSibling,a=+T.min,b=+T.max;if(o)o.textContent=b-a>=50?Math.round(+T.value):Math.abs(b-a)<=2.1&&a>=0?Math.round(T.value*100):Math.round(T.value*100)/100;persist()}});
+sh.addEventListener('pointerup',e=>{if(e.target.dataset&&e.target.dataset.m)previewPad(SP())});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.sheet){closeSheet();return}});
+$('views').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){state.view=b.dataset.view;if(state.view==='pads'){sel=null;anchor=null;scrollTo(0,0)}changed()}});
 $('recChip').onclick=()=>toggleRec();
-function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:50;max-width:90vw;box-shadow:0 6px 24px #000a';document.body.appendChild(el)}
-  el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,2600)}
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(e.metaKey||e.ctrlKey||e.altKey)return;
+function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style.cssText='position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:60;max-width:90vw;box-shadow:0 6px 24px #000a;pointer-events:none';document.body.appendChild(el)}
+  el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,2800)}
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(e.metaKey||e.ctrlKey||e.altKey||ui.sheet)return;
   if(e.key===' '&&(e.target===document.body)){e.preventDefault();playing?stop():start();return}
   if(state.view!=='pads'||e.repeat)return;const i=PADKEYS.indexOf(e.key.toLowerCase());if(i<0||i>=state.padN)return;
-  const b=document.querySelector(`#pads [data-pad="${i}"]`);trigPad(i);if(b&&!ui.padEdit){b.classList.add('down');flash(b);setTimeout(()=>b.classList.remove('down'),120)}});
+  const b=document.querySelector(`#pads [data-pad="${i}"]`);trigPad(i);if(b){b.classList.add('down');flash(b);setTimeout(()=>b.classList.remove('down'),120)}});
 
 // ================= assist: generator, coach, lessons =================
 let RND=Math.random;
@@ -1037,7 +1112,7 @@ async function saveFile(name,blob){if(downloads){await downloads.save({filename:
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000)}
 let wl=null;async function wake(on){try{if(on&&navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&playing)wake(true)});
-let rzT=null;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(state)renderMain()},150)});
+let rzT=null;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(state){renderMain();fitPads()}},150)});
 // ================= files =================
 let downloads=null;
 (async()=>{try{downloads=await window.claude?.use?.('downloads')}catch(e){}if(downloads&&state&&state.tab==='song')render()})();
